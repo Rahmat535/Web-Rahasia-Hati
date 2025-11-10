@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 Jarak Cuma Angka 🤫</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* (SEMUA STYLE CSS TETAP SAMA AGAR DESAIN MODERNNYA TIDAK BERUBAH) */
+        :root {
+            --color-primary: #ffb6c1; 
+            --color-secondary: #add8e6; 
+            --color-text: #333;
+            --color-background: #f0f8ff; 
+            --color-card-bg: #ffffff;
+            --color-hover: #ff99aa;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+            color: var(--color-text);
+            overflow: hidden; 
+        }
+
+        .container {
+            background-color: var(--color-card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            opacity: 0; 
+            transform: translateY(20px);
+            animation: fadeIn 1s forwards;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        p.subheading {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        #quiz-section {
+            min-height: 200px; 
+            transition: all 0.5s ease-in-out; 
+        }
+
+        .question-card {
+            background: #fff0f5; 
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            animation: slideIn 0.5s forwards; 
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .option-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 2px solid var(--color-primary);
+            background-color: var(--color-card-bg);
+            color: var(--color-text);
+            font-size: 1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, border-color 0.3s;
+            font-weight: 500;
+        }
+
+        .option-button:hover {
+            background-color: var(--color-primary);
+            color: white;
+            transform: translateY(-2px);
+            border-color: var(--color-hover);
+        }
+
+        #result-section {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease-in-out;
+            padding: 20px;
+        }
+
+        #result-section.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #result-section h2 {
+            font-size: 2em;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+
+        .action-button {
+            padding: 15px 30px;
+            margin: 5px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            font-weight: 600;
+        }
+
+        #repeat-btn {
+            background-color: #eee;
+            color: var(--color-text);
+        }
+
+        #reply-btn {
+            background-color: var(--color-primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 182, 193, 0.5);
+        }
+
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* EFEK DAN ANIMASI TAMBAHAN */
+        .hearts-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 1;
+        }
+
+        .heart {
+            position: absolute; color: rgba(255, 255, 255, 0.7); font-size: 1.5em; animation: floatUp 15s infinite ease-in-out; opacity: 0;
+        }
+
+        .heart:nth-child(2n) { color: rgba(255, 182, 193, 0.8); font-size: 1.2em; animation-duration: 12s; }
+        .heart:nth-child(3n) { color: rgba(173, 216, 230, 0.6); font-size: 1.8em; animation-duration: 18s; }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-50vh) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 25px; }
+            h1 { font-size: 2em; }
+            .action-button { padding: 12px 20px; font-size: 1em; display: block; width: 100%; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container"></div>
+
+    <div class="container">
+        <h1 id="main-heading"></h1>
+        
+        <p class="subheading">dijawab ya abilll pertanyan nya wkwk.</p>
+
+        <div id="quiz-section"></div>
+
+        <div id="result-section">
+            <h2 id="final-message"></h2>
+            <div style="margin-top: 30px;">
+                <button id="repeat-btn" class="action-button">Cek Lagi Aah</button>
+                <button id="reply-btn" class="action-button">Balas Perasaanku 😊</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript: Logika Kuis, Efek Typing, dan Animasi Partikel
+
+        // --------------------------------------
+        // 1. Data Kuis (Diubah ke konteks LDR Pekanbaru-Padang)
+        // --------------------------------------
+        const questions = [
+            {
+                text: "Kalau aku lagi di Pekanbaru, dan kamu di Padang... tiba-tiba aku chat: 'aku sayang kamu.' Itu artinya apa?",
+                options: [
+                    "Aku bosan, jadi iseng cari teman chat.",
+                    "Aku lagi lapar, mungkin kode minta dibelikan Sate Padang.",
+                    "aku beneran sayang sama kamu, Jarak bukan masalah, kamu sesuatu yang selalu aku ingat. 💖" // Jawaban LDR
+                ]
+            },
+            {
+                text: "Setiap aku selesai Telfon sama kamu, aku selalu senyum-senyum sendiri. Kenapa coba?",
+                options: [
+                    "Aku baru ingat deadline kerjaan.",
+                    "Aku bersyukur koneksi internet di Riau lancar.",
+                    "Gimana gak senyum? Kamu adalah bagian favorit hari-hariku! ✨" // Jawaban LDR
+                ]
+            },
+            {
+                text: "Kalau aku bela-belain beli tiket bus ke Padang  pas cuma buat ketemu sebentar, itu karena...",
+                options: [
+                    "Aku mau cari oleh-oleh Randang.",
+                    "Aku terpaksa ada urusan mendadak.",
+                    "Aku rela capek perjalanan demi waktu singkat bersamamu. 🚗" // Jawaban LDR
+                ]
+            },
+            {
+                text: "Jujur, kamu itu seperti apa buat aku?",
+                options: [
+                    "Seperti Jalan Tol Pekanbaru-Padang: Panjang dan melelahkan.",
+                    "Seperti cuaca di Riau: Panas tak menentu.",
+                    "Kamu adalah Rumah yang ingin selalu aku kunjungi, walau harus LDR. 🏡" // Jawaban LDR dan Pengakuan
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        const quizSection = document.getElementById('quiz-section');
+        const resultSection = document.getElementById('result-section');
+        const finalMessage = document.getElementById('final-message');
+        const mainHeading = document.getElementById('main-heading');
+        const repeatBtn = document.getElementById('repeat-btn');
+        const replyBtn = document.getElementById('reply-btn');
+        
+        // --------------------------------------
+        // 2. Efek Typing Text untuk Heading (Teks diubah)
+        // --------------------------------------
+        const headingText = "Rahasia Hati 💌";
+        let charIndex = 0;
+        
+        function typeWriter() {
+            if (charIndex < headingText.length) {
+                mainHeading.innerHTML += headingText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 80); 
+            } else {
+                displayQuestion();
+            }
+        }
+
+        // --------------------------------------
+        // 3. Logika Kuis (Menampilkan Pertanyaan) - Fungsi tetap sama
+        // --------------------------------------
+        function displayQuestion() {
+            if (currentQuestionIndex < questions.length) {
+                const q = questions[currentQuestionIndex];
+                
+                const questionHTML = `
+                    <div class="question-card">
+                        <p><strong>Pertanyaan ${currentQuestionIndex + 1}:</strong> ${q.text}</p>
+                        <ul class="options-list">
+                            ${q.options.map((option, index) => `
+                                <li>
+                                    <button class="option-button" data-index="${index}" onclick="handleAnswer(this)">
+                                        ${option}
+                                    </button>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+                
+                quizSection.innerHTML = questionHTML;
+                
+            } else {
+                showResult();
+            }
+        }
+
+        // --------------------------------------
+        // 4. Logika Menanggapi Jawaban - Fungsi tetap sama
+        // --------------------------------------
+        function handleAnswer(button) {
+            const buttons = quizSection.querySelectorAll('.option-button');
+            buttons.forEach(btn => btn.disabled = true);
+            
+            const hoverColor = getComputedStyle(document.documentElement).getPropertyValue('--color-hover');
+            
+            button.style.backgroundColor = hoverColor;
+            button.style.color = 'white';
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                displayQuestion(); 
+            }, 600); 
+        }
+
+        // --------------------------------------
+        // 5. Menampilkan Hasil Akhir (Pesan diubah agar lebih personal)
+        // --------------------------------------
+        function showResult() {
+            quizSection.style.display = 'none'; 
+            resultSection.style.display = 'block'; 
+            
+            // Pesan Akhir LDR yang lebih manis
+            const finalMsgText = "Jawaban nya! walau Jarak Padang-Pekanbaru tu jauh dan mesti nunggu kamu pulang kesini. Tapi di hatiku... Aku tetap suka kamu ❤️";
+            let msgIndex = 0;
+            finalMessage.innerHTML = '';
+            
+            function typeFinalMessage() {
+                if (msgIndex < finalMsgText.length) {
+                    finalMessage.innerHTML += finalMsgText.charAt(msgIndex);
+                    msgIndex++;
+                    setTimeout(typeFinalMessage, 70);
+                } else {
+                    resultSection.classList.add('show');
+                }
+            }
+            
+            typeFinalMessage();
+        }
+
+        // --------------------------------------
+        // 6. Animasi Latar Belakang - Fungsi tetap sama
+        // --------------------------------------
+        const heartsContainer = document.querySelector('.hearts-container');
+        const heartIcons = ['💖', '✨', '❤️', '😊', '⭐', '💕'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 1.5 + 1 + 'em';
+            heart.style.animationDuration = Math.random() * 8 + 10 + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 18000); 
+        }
+
+        // --------------------------------------
+        // 7. Event Listener untuk Tombol Akhir - Teks diubah
+        // --------------------------------------
+        repeatBtn.addEventListener('click', () => {
+            window.location.reload(); 
+        });
+
+        replyBtn.addEventListener('click', () => {
+            alert("Sekarang udah tau kan? Kirim Sate Padang buat ngerayain! Eh, maksudnya, kasih respon dong. 😉");
+        });
+
+
+        // --------------------------------------
+        // 8. Mulai Aplikasi (Perbaikan Utama!) - Tetap sama
+        // --------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            mainHeading.innerHTML = ''; 
+            resultSection.style.display = 'none';
+            typeWriter(); 
+            setInterval(createHeart, 500); 
+        });
+
+    </script>
+</body>
+</html>
